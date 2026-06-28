@@ -46,6 +46,29 @@ Create a store administrator to access the admin panel and run administrative ac
 python manage.py createsuperuser
 ```
 
+### Step 5: Generate Sample Data
+Populate the local database with realistic ecommerce demo data:
+```bash
+python manage.py generate_sample_data
+```
+
+The command creates users, categories, brands, products, variants, inventory, coupons, orders, payment transactions, reviews, and notifications. It is additive by default and uses a unique batch label, so running it again creates another sample batch without deleting existing data.
+
+Use custom counts when you need a larger dataset:
+```bash
+python manage.py generate_sample_data --users 120 --products 260 --orders 450 --reviews 700
+```
+
+Generated sample users use this default password:
+```text
+Password123!
+```
+
+You can override it if needed:
+```bash
+python manage.py generate_sample_data --password "ChangeMe123!"
+```
+
 
 ---
 
